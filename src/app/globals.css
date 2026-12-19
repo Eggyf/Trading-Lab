@@ -1,0 +1,688 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: rgb(var(--background));
+  --color-foreground: rgb(var(--foreground));
+  --color-primary: rgb(var(--primary));
+  --color-primary-foreground: rgb(var(--primary-foreground));
+  --color-secondary: rgb(var(--secondary));
+  --color-secondary-foreground: rgb(var(--secondary-foreground));
+  --color-muted: rgb(var(--muted));
+  --color-muted-foreground: rgb(var(--muted-foreground));
+  --color-destructive: rgb(var(--destructive));
+  --color-destructive-foreground: rgb(var(--destructive-foreground));
+  --color-card: rgb(var(--card));
+  --color-card-foreground: rgb(var(--card-foreground));
+  --color-popover: rgb(var(--popover));
+  --color-popover-foreground: rgb(var(--popover-foreground));
+  --color-input: rgb(var(--input));
+  --color-ring: rgb(var(--ring));
+  --color-border: rgb(var(--border-shadcn));
+  --color-accent: rgb(var(--accent-shadcn));
+  --color-accent-foreground: rgb(var(--accent-foreground));
+  --color-success: rgb(var(--success));
+  --color-success-foreground: rgb(var(--success-foreground));
+  --color-warning: rgb(var(--warn));
+  --color-warning-foreground: rgb(var(--warning-foreground));
+  --color-info: rgb(var(--info));
+  --color-info-foreground: rgb(var(--info-foreground));
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --radius: var(--radius);
+  --radius-lg: var(--radius-lg);
+}
+
+@layer base {
+  :root {
+    /* ── Paleta base: terminal financiera ── */
+    --bg: 11 13 17;
+    --bg-elevated: 17 20 26;
+    --bg-panel: 15 18 23;
+    --bg-input: 11 13 17;
+
+    --fg: 235 240 245;
+    --fg-muted: 140 150 165;
+    --fg-subtle: 90 100 115;
+
+    /* ── Accentos de trading ── */
+    --accent: 16 185 129;        /* verde alcista / acción principal */
+    --accent-dim: 16 185 129 / 0.12;
+    --accent-glow: 16 185 129 / 0.35;
+
+    --danger: 239 68 68;         /* rojo bajista / destructivo */
+    --danger-dim: 239 68 68 / 0.12;
+
+    --warn: 245 158 11;          /* ámbar / precaución */
+    --warn-dim: 245 158 11 / 0.12;
+
+    --border: 31 41 55;
+    --border-bright: 55 65 75;
+
+    /* ── Radio y tipografía ── */
+    --radius: 6px;
+    --radius-lg: 10px;
+    --font-sans: "Inter", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", "Fira Code", monospace;
+    --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+
+    /* ── Tokens semánticos de estado ── */
+    --success: 16 185 129;
+    --success-foreground: 11 13 17;
+    --success-dim: 16 185 129 / 0.12;
+    --warning: 245 158 11;
+    --warning-foreground: 11 13 17;
+    --warning-dim: 245 158 11 / 0.12;
+    --info: 59 130 246;
+    --info-foreground: 11 13 17;
+    --info-dim: 59 130 246 / 0.12;
+
+    /* ── Compatibilidad shadcn/ui (dashboard) ── */
+    --background: 11 13 17;
+    --foreground: 235 240 245;
+    --primary: 16 185 129;
+    --primary-foreground: 11 13 17;
+    --secondary: 17 20 26;
+    --secondary-foreground: 235 240 245;
+    --muted: 17 20 26;
+    --muted-foreground: 140 150 165;
+    --accent-shadcn: 16 185 129;
+    --accent-foreground: 11 13 17;
+    --destructive: 239 68 68;
+    --destructive-foreground: 235 240 245;
+    --border-shadcn: 31 41 55;
+    --input: 31 41 55;
+    --ring: 16 185 129;
+    --card: 15 18 23;
+    --card-foreground: 235 240 245;
+    --popover: 15 18 23;
+    --popover-foreground: 235 240 245;
+  }
+
+  .light {
+    --bg: 248 250 252;
+    --bg-elevated: 255 255 255;
+    --bg-panel: 245 247 250;
+    --bg-input: 255 255 255;
+
+    --fg: 15 18 24;
+    --fg-muted: 100 110 125;
+    --fg-subtle: 150 160 175;
+
+    --accent: 10 130 80;
+    --accent-dim: 10 130 80 / 0.12;
+    --accent-glow: 10 130 80 / 0.25;
+
+    --danger: 200 50 50;
+    --danger-dim: 200 50 50 / 0.12;
+
+    --warn: 180 120 20;
+    --warn-dim: 180 120 20 / 0.12;
+
+    --border: 215 220 230;
+    --border-bright: 195 200 210;
+
+    --radius: 6px;
+    --radius-lg: 10px;
+
+    /* ── Tokens semánticos de estado (claro) ── */
+    --success: 10 130 80;
+    --success-foreground: 255 255 255;
+    --success-dim: 10 130 80 / 0.12;
+    --warning: 180 120 20;
+    --warning-foreground: 255 255 255;
+    --warning-dim: 180 120 20 / 0.12;
+    --info: 30 100 255;
+    --info-foreground: 255 255 255;
+    --info-dim: 30 100 255 / 0.12;
+
+    --background: 248 250 252;
+    --foreground: 15 18 24;
+    --primary: 10 130 80;
+    --primary-foreground: 255 255 255;
+    --secondary: 245 247 250;
+    --secondary-foreground: 15 18 24;
+    --muted: 245 247 250;
+    --muted-foreground: 100 110 125;
+    --accent-shadcn: 10 130 80;
+    --accent-foreground: 255 255 255;
+    --destructive: 200 50 50;
+    --destructive-foreground: 255 255 255;
+    --border-shadcn: 215 220 230;
+    --input: 215 220 230;
+    --ring: 10 130 80;
+    --card: 255 255 255;
+    --card-foreground: 15 18 24;
+    --popover: 255 255 255;
+    --popover-foreground: 15 18 24;
+  }
+
+  * {
+    border-color: rgb(var(--border-shadcn));
+    outline-color: rgb(var(--ring));
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: rgb(var(--bg));
+    color: rgb(var(--fg));
+    font-family: var(--font-sans);
+    font-feature-settings: "tnum" 1, "cv02" 1, "cv03" 1, "cv04" 1, "cv11" 1;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not(.light) {
+      --bg: 11 13 17;
+      --bg-elevated: 17 20 26;
+      --bg-panel: 15 18 23;
+      --fg: 235 240 245;
+      --fg-muted: 140 150 165;
+      --fg-subtle: 90 100 115;
+      --accent: 16 185 129;
+      --accent-dim: 16 185 129 / 0.12;
+      --accent-glow: 16 185 129 / 0.35;
+      --danger: 239 68 68;
+      --danger-dim: 239 68 68 / 0.12;
+      --warn: 245 158 11;
+      --warn-dim: 245 158 11 / 0.12;
+      --border: 31 41 55;
+      --border-bright: 55 65 75;
+
+      /* ── Tokens semánticos de estado (oscuro) ── */
+      --success: 16 185 129;
+      --success-foreground: 11 13 17;
+      --success-dim: 16 185 129 / 0.12;
+      --warning: 245 158 11;
+      --warning-foreground: 11 13 17;
+      --warning-dim: 245 158 11 / 0.12;
+      --info: 59 130 246;
+      --info-foreground: 11 13 17;
+      --info-dim: 59 130 246 / 0.12;
+    }
+  }
+}
+
+/* ──────────────────────────────────────────
+   TYPE SYSTEM
+────────────────────────────────────────── */
+.heading-1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+.heading-2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.heading-3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.heading-4 {
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.body-lg {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  max-width: 65ch;
+}
+.body {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.body-sm {
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.mono-sm {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.gradient-accent {
+  background: linear-gradient(135deg, rgb(var(--accent)) 0%, rgb(20 200 130) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ──────────────────────────────────────────
+   PANELS & LAYOUT PRIMITIVES
+────────────────────────────────────────── */
+.panel {
+  background: rgb(var(--bg-panel));
+  border: 1px solid rgb(var(--border));
+  border-radius: var(--radius);
+}
+.panel-elevated {
+  background: rgb(var(--bg-elevated));
+  border: 1px solid rgb(var(--border));
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 24px -4px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(var(--border-bright) / 0.35);
+}
+.panel-hover:hover {
+  border-color: rgb(var(--border-bright));
+  box-shadow: 0 8px 32px -8px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(var(--accent) / 0.15);
+}
+
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(var(--border)), transparent);
+}
+.divider-vertical {
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(180deg, transparent, rgb(var(--border)), transparent);
+}
+
+/* Grid pattern - subtle terminal feel */
+.grid-bg {
+  background-image: linear-gradient(rgb(var(--accent) / 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--accent) / 0.02) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* ──────────────────────────────────────────
+   DATA TABLE - TERMINAL STYLE
+────────────────────────────────────────── */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+.data-table th {
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+  font-weight: 500;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  color: rgb(var(--fg-subtle));
+  border-bottom: 1px solid rgb(var(--border));
+  background: rgb(var(--bg));
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  /* Sin mayúsculas forzadas: legibilidad primero */
+  text-transform: none;
+}
+.data-table td {
+  padding: 0.625rem 0.75rem;
+  border-bottom: 1px solid rgb(var(--border) / 0.5);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+.data-table tbody tr {
+  transition: background 0.12s;
+}
+.data-table tbody tr:hover {
+  background: rgb(var(--accent) / 0.03);
+}
+.data-table .numeric {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.data-table .positive {
+  color: rgb(var(--accent));
+}
+.data-table .negative {
+  color: rgb(var(--danger));
+}
+.data-table .warn {
+  color: rgb(var(--warn));
+}
+
+/* ──────────────────────────────────────────
+   SPARKLINES
+────────────────────────────────────────── */
+.sparkline {
+  width: 80px;
+  height: 28px;
+  display: block;
+}
+.sparkline canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ──────────────────────────────────────────
+   ANIMATIONS - SOLO UNA MOMENTO ORQUESTADO
+   (no fade-up en cada sección: lee como IA genérica)
+────────────────────────────────────────── */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes cursor-blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes pulse-subtle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.animate-in {
+  animation: fade-in-up 0.5s ease-out forwards;
+}
+.animate-in-delay-1 {
+  animation-delay: 0.08s;
+}
+.animate-in-delay-2 {
+  animation-delay: 0.16s;
+}
+.animate-in-delay-3 {
+  animation-delay: 0.24s;
+}
+.animate-in-delay-4 {
+  animation-delay: 0.32s;
+}
+.animate-in-delay-5 {
+  animation-delay: 0.4s;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.terminal-cursor {
+  display: inline-block;
+  width: 0.5em;
+  height: 1.1em;
+  background: currentColor;
+  animation: cursor-blink 1s infinite;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+}
+
+.pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgb(var(--accent));
+  animation: pulse-subtle 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-in {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+  .animate-float {
+    animation: none !important;
+  }
+  .terminal-cursor,
+  .pulse-dot {
+    animation: none;
+    opacity: 1;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ──────────────────────────────────────────
+   SCROLLBAR
+────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--border));
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--border-bright));
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* ──────────────────────────────────────────
+   FOCUS VISIBLE
+────────────────────────────────────────── */
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgb(var(--bg)), 0 0 0 4px rgb(var(--accent));
+}
+
+/* ──────────────────────────────────────────
+   PRINT
+────────────────────────────────────────── */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* ──────────────────────────────────────────
+   LIGHTWEIGHT CHARTS - TEMA TERMINAL
+────────────────────────────────────────── */
+.lightweight-charts {
+  width: 100%;
+  height: 100%;
+}
+
+/* Overrides de tema para lightweight-charts */
+.lightweight-charts .price-scale,
+.lightweight-charts .time-scale {
+  color: rgb(var(--fg-muted)) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 11px !important;
+}
+.lightweight-charts .pane-horizontal-grid-line,
+.lightweight-charts .pane-vertical-grid-line {
+  stroke: rgb(var(--border)) !important;
+  stroke-opacity: 0.4 !important;
+}
+
+/* ──────────────────────────────────────────
+   CHART CONTAINER
+────────────────────────────────────────── */
+.chart-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: rgb(var(--bg-panel));
+  border: 1px solid rgb(var(--border));
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.chart-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background: rgb(var(--bg-elevated));
+  border-bottom: 1px solid rgb(var(--border));
+  gap: 1rem;
+}
+
+.chart-timeframe-select {
+  display: flex;
+  gap: 0.25rem;
+}
+.chart-timeframe-btn {
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius);
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: rgb(var(--fg-muted));
+  border: 1px solid rgb(var(--border));
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.12s;
+}
+.chart-timeframe-btn:hover {
+  color: rgb(var(--fg));
+  border-color: rgb(var(--border-bright));
+}
+.chart-timeframe-btn.active {
+  background: rgb(var(--accent));
+  color: rgb(var(--bg));
+  border-color: rgb(var(--accent));
+}
+
+.chart-indicator-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.1875rem 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid rgb(var(--border));
+  background: rgb(var(--bg));
+  font-size: 0.6875rem;
+  font-family: var(--font-mono);
+  color: rgb(var(--fg-muted));
+  cursor: pointer;
+  transition: all 0.12s;
+}
+.chart-indicator-chip:hover {
+  border-color: rgb(var(--border-bright));
+  color: rgb(var(--fg));
+}
+.chart-indicator-chip.active {
+  border-color: rgb(var(--accent));
+  color: rgb(var(--accent));
+  background: rgb(var(--accent-dim));
+}
+
+/* ──────────────────────────────────────────
+   TERMINAL HERO REFINEMENTS
+────────────────────────────────────────── */
+.hero-terminal {
+  border: 1px solid rgb(var(--border));
+  border-radius: var(--radius-lg);
+  background: rgb(var(--bg-elevated));
+  box-shadow: 0 20px 40px -10px rgb(0 0 0 / 0.6);
+}
+.terminal-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem;
+  background: rgb(var(--bg));
+  border-bottom: 1px solid rgb(var(--border));
+}
+.terminal-controls {
+  display: flex;
+  gap: 0.375rem;
+}
+.terminal-control {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.terminal-control-close {
+  background: #ff5f56;
+}
+.terminal-control-min {
+  background: #ffbd2e;
+}
+.terminal-control-max {
+  background: #27c93f;
+}
+.terminal-title {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgb(var(--fg));
+}
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgb(var(--border) / 0.3);
+}
+.metric-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.metric-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: rgb(var(--fg-muted));
+}
+.metric-value {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 600;
+  color: rgb(var(--fg));
+}
+.metric-value.accent {
+  color: rgb(var(--accent));
+}
+
+/* ──────────────────────────────────────────
+   FEATURE ITEM (sin numeración forzada)
+────────────────────────────────────────── */
+.feature-item {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.feature-number {
+  display: none; /* eliminado: no es una secuencia */
+}

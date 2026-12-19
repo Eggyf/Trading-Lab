@@ -1,0 +1,46 @@
+// opencode.jsonc para Trading Lab (formato de OpenCode v1).
+// Ponlo en la raíz del proyecto. En v1 los agentes van en .opencode/agent/ (singular).
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // Servidores MCP remotos (HTTP). Se autentican con OAuth:
+  // ejecuta `opencode mcp auth <nombre>` la primera vez.
+  "mcp": {
+    // Documentación actualizada de Next 16, Tailwind 4, Supabase, etc.
+    // Añade "use context7" a tus prompts para activarlo.
+    "context7": {
+      "type": "remote",
+      "url": "https://mcp.context7.com/mcp",
+      "enabled": true,
+      // Opcional, con API key de Context7 (más límite de uso):
+      "oauth": false,
+      "headers": { "CONTEXT7_API_KEY": "{env:ctx7sk-41114db9-8d06-4429-8820-9145d038c6a0}" }
+    },
+
+    // Supabase: consulta tablas, políticas RLS y logs. Solo lectura por seguridad.
+    // Sustituye TU_PROJECT_REF por el id de tu proyecto (Project Settings > General).
+    "supabase": {
+      "type": "remote",
+      "url": "https://mcp.supabase.com/mcp?project_ref=iauuavrdysjnrizolohu&features=docs%2Caccount%2Cdatabase%2Cdebugging%2Cdevelopment%2Cfunctions%2Cbranching%2Cfeedback%2Cnotebooks",
+      "enabled": true
+    }
+  },
+
+  // Confirmación antes de acciones destructivas o irreversibles.
+  "permission": {
+    "bash": {
+      "git push *": "ask",
+      "git reset --hard*": "ask",
+      "rm -rf *": "ask",
+      "supabase db push*": "ask",
+      "supabase db reset*": "ask",
+      "npm publish*": "ask"
+    }
+  },
+
+  // Estos dos agentes solo informan: no pueden editar archivos.
+  "agent": {
+    "revisor": { "permission": { "edit": "deny" } },
+    "qa-visual": { "permission": { "edit": "deny" } }
+  }
+}
