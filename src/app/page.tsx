@@ -1,5 +1,6 @@
 "use client";
 
+import Navbar from "@/components/shared/Navbar";
 import Hero from "@/components/landing/Hero";
 import Stats from "@/components/landing/Stats";
 import Features from "@/components/landing/Features";
@@ -20,6 +21,7 @@ export default function HomePage() {
         <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] rounded-full bg-[rgb(var(--accent))]/0.02 blur-3xl animate-float" style={{ animationDuration: '25s', animationDelay: '5s' }} />
       </div>
 
+      <Navbar variant="public" />
       <Hero />
       <Stats />
       <Features />

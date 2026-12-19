@@ -1,3 +1,4 @@
+import Navbar from "@/components/shared/Navbar";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -57,27 +58,7 @@ export default async function ArticlePage({ params }: Props) {
 
   return (
     <article className="min-h-screen bg-background">
-      <header className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50">
-        <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-label="Main navigation">
-          <div className="flex h-16 items-center justify-between">
-            <div className="flex items-center gap-8">
-              <Link href="/" className="flex items-center gap-2 font-bold text-xl">
-                <BookOpen className="h-6 w-6 text-primary" />
-                <span>Trading Lab</span>
-              </Link>
-              <div className="hidden md:flex items-center gap-6">
-                <Link href="/" className="text-sm font-medium text-muted-foreground hover:text-foreground">Inicio</Link>
-                <Link href="/blog" className="text-sm font-medium text-primary">Blog</Link>
-                <Link href="/dashboard/screeners" className="text-sm font-medium text-muted-foreground hover:text-foreground">Screeners</Link>
-              </div>
-            </div>
-            <div className="flex items-center gap-4">
-              <Link href="/login" className="hidden sm:block text-sm font-medium text-muted-foreground hover:text-foreground">Iniciar sesión</Link>
-              <Link href="/register"><Button size="sm">Comenzar Gratis</Button></Link>
-            </div>
-          </div>
-        </nav>
-      </header>
+      <Navbar variant="public" />
 
       <main className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-12">
         <Link href="/blog" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-8">

@@ -1,5 +1,6 @@
 "use client";
 
+import Navbar from "@/components/shared/Navbar";
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -45,12 +46,10 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-muted bg-opacity-30 px-4 py-12">
-      <div className="w-full max-w-md">
-        <Link href="/" className="flex items-center justify-center gap-2 font-bold text-2xl mb-8">
-          <ChartLine className="h-8 w-8 text-primary" />
-          <span>Trading Lab</span>
-        </Link>
+    <div className="min-h-screen bg-muted/30 px-4 py-12">
+      <Navbar variant="auth" />
+      <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center">
+        <div className="w-full max-w-md">
 
         <Card>
           <CardHeader className="text-center">
@@ -108,6 +107,7 @@ export default function LoginPage() {
         <p className="mt-6 text-center text-xs text-muted-foreground">
           Al continuar, aceptas nuestros <Link href="#terms" className="underline">Términos de servicio</Link> y <Link href="#privacy" className="underline">Política de privacidad</Link>
         </p>
+      </div>
       </div>
       <Toaster />
     </div>

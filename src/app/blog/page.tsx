@@ -1,3 +1,4 @@
+import Navbar from "@/components/shared/Navbar";
 import { Metadata } from "next";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
@@ -34,30 +35,7 @@ export default function BlogPage() {
         <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] rounded-full bg-[rgb(20 200 130)/0.02] blur-3xl" />
       </div>
 
-      <header className="border-b border-[rgb(var(--border))]/30 bg-[rgb(var(--bg))]/80 backdrop-blur-md sticky top-0 z-50">
-        <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-label="Main navigation">
-          <div className="flex h-16 items-center justify-between">
-            <div className="flex items-center gap-8">
-              <Link href="/" className="flex items-center gap-2 font-display font-bold text-xl">
-                <div className="relative h-7 w-7">
-                  <BookOpen className="h-7 w-7 text-[rgb(var(--accent))]" />
-                  <div className="absolute -bottom-1 -right-1 h-2 w-2 rounded-full bg-[rgb(var(--accent))] animate-pulse" />
-                </div>
-                <span>Trading Lab</span>
-              </Link>
-              <div className="hidden md:flex items-center gap-1">
-                <Link href="/" className="px-3 py-2 text-sm font-medium text-[rgb(var(--fg-muted))] hover:text-[rgb(var(--fg))] rounded-lg hover:bg-[rgb(var(--bg-panel))] transition-colors">Terminal</Link>
-                <Link href="/blog" className="px-3 py-2 text-sm font-medium text-[rgb(var(--accent))] rounded-lg bg-[rgb(var(--accent))/0.08]">Academy</Link>
-                <Link href="/dashboard/screeners" className="px-3 py-2 text-sm font-medium text-[rgb(var(--fg-muted))] hover:text-[rgb(var(--fg))] rounded-lg hover:bg-[rgb(var(--bg-panel))] transition-colors">Screeners</Link>
-              </div>
-            </div>
-            <div className="flex items-center gap-4">
-              <Link href="/login" className="hidden sm:block text-sm font-medium text-[rgb(var(--fg-muted))] hover:text-[rgb(var(--fg))] transition-colors">Iniciar sesión</Link>
-              <Link href="/register"><Button size="sm">Comenzar Gratis</Button></Link>
-            </div>
-          </div>
-        </nav>
-      </header>
+      <Navbar variant="public" />
 
       <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
         <div className="mb-12 lg:mb-16">
